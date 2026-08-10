@@ -13,6 +13,9 @@
   <!-- FontAwesome 6.4.0 -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
+  <!-- AOS (Animate On Scroll) CSS -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
   <!-- Google Fonts: Cormorant Garamond + Josefin Sans + Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -26,9 +29,27 @@
 </head>
 <body>
 
+  <!-- Custom Gold Cursor -->
+  <div id="custom-cursor" aria-hidden="true"></div>
+  <div id="custom-cursor-follower" aria-hidden="true"></div>
+
+  <!-- Scroll Progress Bar -->
+  <div id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Preloader -->
+  <div id="preloader" role="status" aria-label="Loading">
+    <img src="assets/images/logo.png" alt="Dream Imagine Logo" class="loader-logo">
+    <div class="loader-spinner"></div>
+  </div>
+
   <!-- ==========================================
        Top Header Bar
        ========================================== -->
+  <!-- Back To Top Button -->
+  <a href="#" id="back-to-top" title="Back to Top" aria-label="Back to Top">
+    <i class="fas fa-chevron-up"></i>
+  </a>
+
   <div class="top-header-bar d-none d-md-block">
     <div class="container">
       <div class="d-flex justify-content-between align-items-center">
@@ -89,22 +110,22 @@
         <!-- Hero Left Column -->
         <div class="col-lg-7">
           <!-- Eyebrow badge row -->
-          <div class="hero-eyebrow">
+          <div class="hero-eyebrow reveal-down">
             <span class="hero-eyebrow-line"></span>
             <div class="badge-pill-gold">
               <i class="fas fa-crown"></i> Luxury Interiors &amp; Custom Furniture
             </div>
           </div>
           
-          <h1 class="hero-title">
+          <h1 class="hero-title reveal-left">
             Statement Dining Areas &amp; <span class="text-cyan">Crystal Bar Consoles</span>
           </h1>
           
-          <p class="hero-subtitle">
+          <p class="hero-subtitle reveal-left reveal-delay-1">
             Transforming luxury homes across Kolkata &amp; West Bengal with bespoke architectural interiors, custom furniture craftsmanship, and turnkey project delivery.
           </p>
           
-          <div class="hero-cta-row d-flex flex-wrap gap-3 mb-4">
+          <div class="hero-cta-row d-flex flex-wrap gap-3 mb-4 reveal-up reveal-delay-2">
             <a href="#consultation" class="btn-gold btn-lg">
               <i class="fas fa-gem me-2"></i> Book Consultation
             </a>
@@ -114,7 +135,7 @@
           </div>
           
           <!-- Hero Stats Bar -->
-          <div class="hero-stats-grid">
+          <div class="hero-stats-grid reveal-up reveal-delay-3">
             <div class="stat-box">
               <div class="stat-number">1200+</div>
               <div class="stat-label">Completed Projects</div>
@@ -136,7 +157,7 @@
 
         <!-- Hero Right Column (Form Box) -->
         <div class="col-lg-5">
-          <div class="hero-form-card">
+          <div class="hero-form-card reveal-right reveal-scale reveal-delay-1">
             <h3 class="form-card-title">
               Request A Free 3D Design Consultation
             </h3>
@@ -196,7 +217,7 @@
   <section class="services-section" id="services">
     <div class="container">
       
-      <div class="text-center mb-5 reveal">
+      <div class="text-center mb-5 reveal-down" data-aos="fade-down" data-aos-delay="100">
         <div class="section-label mb-3">Our Interior Services</div>
         <h2 class="section-title">Comprehensive Interior Services</h2>
         <div class="text-gold font-display fw-semibold mb-3" style="font-size:1.35rem; font-style:italic;">Engineered For Perfection</div>
@@ -206,10 +227,10 @@
       </div>
 
       <!-- Services Grid (6 Cards) -->
-      <div class="row g-4 reveal reveal-delay-1">
+      <div class="row g-4">
         
         <!-- Card 1 -->
-        <div class="col-md-6 col-lg-4">
+        <div class="col-md-6 col-lg-4 reveal-up reveal-delay-1" data-aos="fade-up" data-aos-delay="100">
           <div class="service-card">
             <div class="service-img-wrapper">
               <span class="badge-category">MODULAR KITCHEN</span>
@@ -232,7 +253,7 @@
         </div>
 
         <!-- Card 2 -->
-        <div class="col-md-6 col-lg-4">
+        <div class="col-md-6 col-lg-4 reveal-up reveal-delay-2" data-aos="fade-up" data-aos-delay="200">
           <div class="service-card">
             <div class="service-img-wrapper">
               <span class="badge-category">BEDROOM INTERIORS</span>
@@ -255,7 +276,7 @@
         </div>
 
         <!-- Card 3 -->
-        <div class="col-md-6 col-lg-4">
+        <div class="col-md-6 col-lg-4 reveal-up reveal-delay-3" data-aos="fade-up" data-aos-delay="300">
           <div class="service-card">
             <div class="service-img-wrapper">
               <span class="badge-category">LIVING ROOM</span>
@@ -278,7 +299,7 @@
         </div>
 
         <!-- Card 4 -->
-        <div class="col-md-6 col-lg-4">
+        <div class="col-md-6 col-lg-4 reveal-up reveal-delay-1">
           <div class="service-card">
             <div class="service-img-wrapper">
               <span class="badge-category">DINING & BAR</span>
@@ -301,7 +322,7 @@
         </div>
 
         <!-- Card 5 -->
-        <div class="col-md-6 col-lg-4">
+        <div class="col-md-6 col-lg-4 reveal-up reveal-delay-2">
           <div class="service-card">
             <div class="service-img-wrapper">
               <span class="badge-category">FALSE CEILING</span>
@@ -324,7 +345,7 @@
         </div>
 
         <!-- Card 6 -->
-        <div class="col-md-6 col-lg-4">
+        <div class="col-md-6 col-lg-4 reveal-up reveal-delay-3">
           <div class="service-card">
             <div class="service-img-wrapper">
               <span class="badge-category">COMMERCIAL INTERIORS</span>
@@ -349,7 +370,7 @@
       </div>
 
       <!-- Mid-Page Callout Banner -->
-      <div class="mid-banner-card d-flex flex-column flex-lg-row align-items-center justify-content-between gap-4 reveal">
+      <div class="mid-banner-card d-flex flex-column flex-lg-row align-items-center justify-content-between gap-4 reveal" data-aos="zoom-in" data-aos-delay="100">
         <div>
           <div class="badge-pill-green mb-3">
             <i class="fas fa-star"></i> Architectural Consultation
@@ -376,7 +397,7 @@
   <section class="portfolio-section" id="portfolio">
     <div class="container">
       
-      <div class="text-center mb-5 reveal">
+      <div class="text-center mb-5 reveal-down" data-aos="fade-down" data-aos-delay="100">
         <div class="section-label mb-3">Portfolio &amp; Work Showcase</div>
         <h2 class="section-title">Our Delivered Design Portfolio</h2>
         <div class="text-gold font-display fw-semibold mb-3" style="font-size:1.35rem; font-style:italic;">Real Homes &amp; 3D Architectural Visuals</div>
@@ -386,7 +407,7 @@
       </div>
 
       <!-- Category Filter Tabs -->
-      <div class="portfolio-filter-nav">
+      <div class="portfolio-filter-nav reveal-fade reveal-delay-1" data-aos="fade-up" data-aos-delay="150">
         <button class="portfolio-filter-btn active" data-filter="all">SHOW ALL</button>
         <button class="portfolio-filter-btn" data-filter="living">LIVING ROOM</button>
         <button class="portfolio-filter-btn" data-filter="kitchen">MODULAR KITCHEN</button>
@@ -396,7 +417,7 @@
       </div>
 
       <!-- Callout Box inside Portfolio -->
-      <div class="portfolio-callout-box reveal">
+      <div class="portfolio-callout-box reveal-left reveal-delay-2" data-aos="fade-right" data-aos-delay="200">
         <div class="d-flex align-items-center gap-3">
           <i class="fas fa-lightbulb text-gold fs-3 d-none d-sm-block"></i>
           <div>
@@ -411,7 +432,7 @@
       </div>
 
       <!-- Portfolio Items Grid (8 Cards) -->
-      <div class="row g-4 reveal reveal-delay-2">
+      <div class="row g-4 reveal-up reveal-delay-2">
         
         <!-- Item 1 -->
         <div class="col-md-6 col-lg-4 portfolio-item" data-category="living">
@@ -576,7 +597,7 @@
   <section class="consultation-section" id="consultation">
     <div class="container">
       
-      <div class="text-center mb-5 reveal">
+      <div class="text-center mb-5 reveal-down" data-aos="fade-down" data-aos-delay="100">
         <div class="section-label mb-3">Book A Consultation Today</div>
         <h2 class="section-title">Start Your Journey To A</h2>
         <div class="text-gold font-display fw-semibold mb-3" style="font-size:1.35rem; font-style:italic;">Beautifully Crafted Home</div>
@@ -585,10 +606,10 @@
         </p>
       </div>
 
-      <div class="row g-4 align-items-stretch reveal">
+      <div class="row g-4 align-items-stretch">
         
         <!-- Left Column (Direct Contact & Guarantees) -->
-        <div class="col-lg-5">
+        <div class="col-lg-5 reveal-left reveal-delay-1" data-aos="fade-right" data-aos-delay="200">
           <div class="consult-panel">
             <div>
               <h3 class="text-white mb-3" style="font-family: var(--font-display); font-size: 1.55rem;">
@@ -630,7 +651,7 @@
         </div>
 
         <!-- Right Column (Form) -->
-        <div class="col-lg-7">
+        <div class="col-lg-7 reveal-right reveal-delay-2" data-aos="fade-left" data-aos-delay="300">
           <div class="hero-form-card h-100">
             <h3 class="form-card-title text-start mb-1">
               Schedule Your Free 3D Consultation
@@ -703,7 +724,7 @@
       <div class="row g-4">
         
         <!-- Brand Info -->
-        <div class="col-lg-4 col-md-6">
+        <div class="col-lg-3 col-md-6 reveal-up" data-aos="fade-up" data-aos-delay="100">
           <a href="#home">
             <img src="assets/images/logo.png" alt="Dream Imagine Logo" class="footer-logo">
           </a>
@@ -717,7 +738,7 @@
         </div>
 
         <!-- Quick Links -->
-        <div class="col-lg-3 col-md-6">
+        <div class="col-lg-2 col-md-4 col-sm-6 reveal-up reveal-delay-1">
           <h4 class="footer-title">Quick Links</h4>
           <ul class="footer-links">
             <li><a href="index.html"><i class="fas fa-chevron-right text-gold me-2"></i> Home Overview</a></li>
@@ -728,7 +749,7 @@
         </div>
 
         <!-- Services Links -->
-        <div class="col-lg-3 col-md-6">
+        <div class="col-lg-3 col-md-4 col-sm-6 reveal-up reveal-delay-2">
           <h4 class="footer-title">Our Services</h4>
           <ul class="footer-links">
             <li><a href="#services"><i class="fas fa-chevron-right text-gold me-2"></i> Modular Kitchens</a></li>
@@ -740,13 +761,30 @@
         </div>
 
         <!-- Contact Info -->
-        <div class="col-lg-2 col-md-6">
+        <div class="col-lg-2 col-md-4 col-sm-6 reveal-up reveal-delay-3">
           <h4 class="footer-title">Contact Us</h4>
           <ul class="footer-links">
             <li><span class="text-gold me-2"><i class="fas fa-phone-alt"></i></span> +91 84799 96037</li>
             <li><span class="text-gold me-2"><i class="fas fa-envelope"></i></span> info@dreamimagine.in</li>
             <li><span class="text-gold me-2"><i class="fas fa-map-marker-alt"></i></span> Kolkata, West Bengal</li>
           </ul>
+        </div>
+
+        <!-- QR Code Section -->
+        <div class="col-lg-2 col-md-6 col-sm-6 reveal-up reveal-delay-4">
+          <h4 class="footer-title">Scan Website QR</h4>
+          <div class="footer-qr-card">
+            <div class="footer-qr-wrapper" id="footerQrContainer" role="button" title="Click to enlarge QR code">
+              <img src="assets/images/qr-code.png" alt="Scan QR Code to open Dream Imagine website" class="footer-qr-img">
+              <div class="qr-zoom-hint"><i class="fas fa-search-plus"></i></div>
+            </div>
+            <div class="footer-qr-badge">
+              <i class="fas fa-camera text-gold"></i> Lens / Camera Scannable
+            </div>
+            <a href="https://dreamimagine.in/" target="_blank" class="footer-qr-link" title="Open website link">
+              <i class="fas fa-globe"></i> dreamimagine.in
+            </a>
+          </div>
         </div>
 
       </div>
@@ -776,7 +814,24 @@
   <!-- Bootstrap 5.3.0 JS Bundle -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
   
+  <!-- AOS (Animate On Scroll) JS -->
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+  <!-- Client-side QRCode JS Library -->
+  <script src="js/qrcode.min.js"></script>
+
   <!-- Custom JS -->
   <script src="js/main.js"></script>
+
+  <!-- AOS Initialisation -->
+  <script>
+    AOS.init({
+      duration: 750,
+      easing: 'ease-out-quart',
+      once: true,
+      offset: 60,
+      delay: 0
+    });
+  </script>
 </body>
 </html>

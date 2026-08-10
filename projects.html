@@ -11,6 +11,9 @@
   
   <!-- FontAwesome 6.4.0 -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- AOS (Animate On Scroll) CSS -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
   
   <!-- Bootstrap 5.3.0 CSS -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
@@ -19,6 +22,24 @@
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
+
+  <!-- Custom Gold Cursor -->
+  <div id="custom-cursor" aria-hidden="true"></div>
+  <div id="custom-cursor-follower" aria-hidden="true"></div>
+
+  <!-- Scroll Progress Bar -->
+  <div id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Preloader -->
+  <div id="preloader" role="status" aria-label="Loading">
+    <img src="assets/images/logo.png" alt="Dream Imagine Logo" class="loader-logo">
+    <div class="loader-spinner"></div>
+  </div>
+
+  <!-- Back To Top Button -->
+  <a href="#" id="back-to-top" title="Back to Top" aria-label="Back to Top">
+    <i class="fas fa-chevron-up"></i>
+  </a>
 
   <!-- ==========================================
        Top Header Bar
@@ -76,14 +97,14 @@
        ========================================== -->
   <section class="page-hero-banner">
     <div class="container">
-      <div class="badge-pill-gold mb-3">
+      <div class="badge-pill-gold mb-3 reveal-down">
         <i class="fas fa-folder-open"></i> PORTFOLIO & WORK SHOWCASE
       </div>
-      <h1 class="page-hero-title">Delivered Design Portfolio</h1>
-      <p class="text-muted max-w-700 mx-auto mb-3" style="max-width: 650px;">
+      <h1 class="page-hero-title reveal-down reveal-delay-1">Delivered Design Portfolio</h1>
+      <p class="text-muted max-w-700 mx-auto mb-3 reveal-up reveal-delay-2" style="max-width: 650px;">
         Real Homes & 3D Architectural Visuals executed across Newtown, Alipore, Salt Lake, Ballygunge, and EM Bypass Kolkata.
       </p>
-      <div class="page-hero-breadcrumb">
+      <div class="page-hero-breadcrumb reveal-up reveal-delay-3">
         <a href="index.html">Home</a> <i class="fas fa-chevron-right mx-2 text-gold style-xs" style="font-size:0.75rem;"></i> <span class="text-white">Our Projects</span>
       </div>
     </div>
@@ -96,7 +117,7 @@
     <div class="container">
       
       <!-- Category Filter Tabs -->
-      <div class="portfolio-filter-nav">
+      <div class="portfolio-filter-nav reveal-fade reveal-delay-1">
         <button class="portfolio-filter-btn active" data-filter="all">SHOW ALL</button>
         <button class="portfolio-filter-btn" data-filter="living">LIVING ROOM</button>
         <button class="portfolio-filter-btn" data-filter="kitchen">MODULAR KITCHEN</button>
@@ -106,7 +127,7 @@
       </div>
 
       <!-- Floating Helpline Box -->
-      <div class="p-3 mb-5 rounded-3 text-center text-lg-start d-flex flex-column flex-lg-row align-items-center justify-content-between gap-3" style="background: rgba(16, 19, 25, 0.9); border: 1px solid var(--border-gold);">
+      <div class="p-3 mb-5 rounded-3 text-center text-lg-start d-flex flex-column flex-lg-row align-items-center justify-content-between gap-3 reveal-left reveal-delay-2" style="background: rgba(16, 19, 25, 0.9); border: 1px solid var(--border-gold);">
         <div class="d-flex align-items-center gap-3">
           <i class="fas fa-lightbulb text-gold fs-3 d-none d-sm-block"></i>
           <div>
@@ -121,7 +142,7 @@
       </div>
 
       <!-- Portfolio Items Grid (8 Cards) -->
-      <div class="row g-4 mb-5">
+      <div class="row g-4 mb-5 reveal-up reveal-delay-2">
         
         <!-- Item 1 -->
         <div class="col-md-6 col-lg-4 portfolio-item" data-category="living">
@@ -278,13 +299,13 @@
       </div>
 
       <!-- Client Testimonials Highlight Box -->
-      <div class="p-4 p-md-5 rounded-4" style="background: var(--bg-card); border: 1px solid var(--border-gold);">
+      <div class="p-4 p-md-5 rounded-4 reveal-zoom reveal-delay-2" style="background: var(--bg-card); border: 1px solid var(--border-gold);">
         <div class="text-center mb-4">
           <div class="badge-pill-gold mb-2"><i class="fas fa-star text-gold"></i> WHAT OUR CLIENTS SAY</div>
           <h3 class="text-white" style="font-family: var(--font-heading);">Trusted By 500+ Luxury Homeowners</h3>
         </div>
         <div class="row g-4">
-          <div class="col-md-4">
+          <div class="col-md-4 reveal-up reveal-delay-1">
             <div class="p-3 rounded-3 h-100" style="background: rgba(8, 9, 12, 0.6); border: 1px solid var(--border-dark);">
               <div class="text-gold mb-2"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
               <p class="text-muted small mb-3">"Dream Imagine transformed our 3BHK flat in Newtown into an Italian masterpiece. The onyx bar console is the highlight of every party!"</p>
@@ -292,7 +313,7 @@
               <div class="text-gold style-xs" style="font-size:0.75rem;">New Town, Kolkata</div>
             </div>
           </div>
-          <div class="col-md-4">
+          <div class="col-md-4 reveal-up reveal-delay-2">
             <div class="p-3 rounded-3 h-100" style="background: rgba(8, 9, 12, 0.6); border: 1px solid var(--border-dark);">
               <div class="text-gold mb-2"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
               <p class="text-muted small mb-3">"Flawless 45-day delivery as promised. Their modular kitchen soft-close Blum hardware and quartz countertop work is world class."</p>
@@ -300,7 +321,7 @@
               <div class="text-gold style-xs" style="font-size:0.75rem;">Alipore, Kolkata</div>
             </div>
           </div>
-          <div class="col-md-4">
+          <div class="col-md-4 reveal-up reveal-delay-3">
             <div class="p-3 rounded-3 h-100" style="background: rgba(8, 9, 12, 0.6); border: 1px solid var(--border-dark);">
               <div class="text-gold mb-2"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
               <p class="text-muted small mb-3">"Extremely professional turnkey interior execution for our corporate headquarters in Sector V. Highly recommended!"</p>
@@ -322,7 +343,7 @@
       <div class="row g-4">
         
         <!-- Brand Info -->
-        <div class="col-lg-4 col-md-6">
+        <div class="col-lg-3 col-md-6 reveal-up">
           <a href="index.html">
             <img src="assets/images/logo.png" alt="Dream Imagine Logo" class="footer-logo">
           </a>
@@ -336,7 +357,7 @@
         </div>
 
         <!-- Quick Links -->
-        <div class="col-lg-3 col-md-6">
+        <div class="col-lg-2 col-md-4 col-sm-6 reveal-up reveal-delay-1">
           <h4 class="footer-title">Quick Links</h4>
           <ul class="footer-links">
             <li><a href="index.html"><i class="fas fa-chevron-right text-gold me-2"></i> Home Overview</a></li>
@@ -347,7 +368,7 @@
         </div>
 
         <!-- Services Links -->
-        <div class="col-lg-3 col-md-6">
+        <div class="col-lg-3 col-md-4 col-sm-6 reveal-up reveal-delay-2">
           <h4 class="footer-title">Our Services</h4>
           <ul class="footer-links">
             <li><a href="services.html"><i class="fas fa-chevron-right text-gold me-2"></i> Modular Kitchens</a></li>
@@ -359,13 +380,30 @@
         </div>
 
         <!-- Contact Info -->
-        <div class="col-lg-2 col-md-6">
+        <div class="col-lg-2 col-md-4 col-sm-6 reveal-up reveal-delay-3">
           <h4 class="footer-title">Contact Us</h4>
           <ul class="footer-links">
             <li><span class="text-gold me-2"><i class="fas fa-phone-alt"></i></span> +91 84799 96037</li>
             <li><span class="text-gold me-2"><i class="fas fa-envelope"></i></span> info@dreamimagine.in</li>
             <li><span class="text-gold me-2"><i class="fas fa-map-marker-alt"></i></span> Kolkata, West Bengal</li>
           </ul>
+        </div>
+
+        <!-- QR Code Section -->
+        <div class="col-lg-2 col-md-6 col-sm-6 reveal-up reveal-delay-4">
+          <h4 class="footer-title">Scan Website QR</h4>
+          <div class="footer-qr-card">
+            <div class="footer-qr-wrapper" id="footerQrContainer" role="button" title="Click to enlarge QR code">
+              <img src="assets/images/qr-code.png" alt="Scan QR Code to open Dream Imagine website" class="footer-qr-img">
+              <div class="qr-zoom-hint"><i class="fas fa-search-plus"></i></div>
+            </div>
+            <div class="footer-qr-badge">
+              <i class="fas fa-camera text-gold"></i> Lens / Camera Scannable
+            </div>
+            <a href="https://dreamimagine.in/" target="_blank" class="footer-qr-link" title="Open website link">
+              <i class="fas fa-globe"></i> dreamimagine.in
+            </a>
+          </div>
         </div>
 
       </div>
@@ -389,6 +427,11 @@
   <!-- jQuery & Bootstrap Scripts -->
   <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script src="js/qrcode.min.js"></script>
   <script src="js/main.js"></script>
+  <script>
+    AOS.init({ duration: 750, easing: 'ease-out-quart', once: true, offset: 60 });
+  </script>
 </body>
 </html>

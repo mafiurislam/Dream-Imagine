@@ -11,6 +11,9 @@
   
   <!-- FontAwesome 6.4.0 -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- AOS (Animate On Scroll) CSS -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
   
   <!-- Bootstrap 5.3.0 CSS -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
@@ -19,6 +22,24 @@
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
+
+  <!-- Custom Gold Cursor -->
+  <div id="custom-cursor" aria-hidden="true"></div>
+  <div id="custom-cursor-follower" aria-hidden="true"></div>
+
+  <!-- Scroll Progress Bar -->
+  <div id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Preloader -->
+  <div id="preloader" role="status" aria-label="Loading">
+    <img src="assets/images/logo.png" alt="Dream Imagine Logo" class="loader-logo">
+    <div class="loader-spinner"></div>
+  </div>
+
+  <!-- Back To Top Button -->
+  <a href="#" id="back-to-top" title="Back to Top" aria-label="Back to Top">
+    <i class="fas fa-chevron-up"></i>
+  </a>
 
   <!-- ==========================================
        Top Header Bar
@@ -76,14 +97,14 @@
        ========================================== -->
   <section class="page-hero-banner">
     <div class="container">
-      <div class="badge-pill-gold mb-3">
+      <div class="badge-pill-gold mb-3 reveal-down">
         <i class="fas fa-crown"></i> END-TO-END INTERIOR SOLUTIONS
       </div>
-      <h1 class="page-hero-title">Our Bespoke Interior Services</h1>
-      <p class="text-muted max-w-700 mx-auto mb-3" style="max-width: 650px;">
+      <h1 class="page-hero-title reveal-down reveal-delay-1">Our Bespoke Interior Services</h1>
+      <p class="text-muted max-w-700 mx-auto mb-3 reveal-up reveal-delay-2" style="max-width: 650px;">
         Engineering world-class interior spaces across Kolkata with precision 3D modeling, premium materials, and turnkey site execution.
       </p>
-      <div class="page-hero-breadcrumb">
+      <div class="page-hero-breadcrumb reveal-up reveal-delay-3">
         <a href="index.html">Home</a> <i class="fas fa-chevron-right mx-2 text-gold style-xs" style="font-size:0.75rem;"></i> <span class="text-white">Services</span>
       </div>
     </div>
@@ -95,7 +116,7 @@
   <section class="services-section">
     <div class="container">
       
-      <div class="text-center mb-5">
+      <div class="text-center mb-5 reveal-down">
         <h2 class="section-title">Engineered For Perfection</h2>
         <p class="section-subtitle">
           Explore our complete range of architectural interior services designed specifically for luxury apartments, villas, and executive office spaces.
@@ -106,7 +127,7 @@
       <div class="row g-4 mb-5">
         
         <!-- Card 1 -->
-        <div class="col-md-6 col-lg-4">
+        <div class="col-md-6 col-lg-4 reveal-up reveal-delay-1">
           <div class="service-card">
             <div class="service-img-wrapper">
               <span class="badge-category">MODULAR KITCHEN</span>
@@ -129,7 +150,7 @@
         </div>
 
         <!-- Card 2 -->
-        <div class="col-md-6 col-lg-4">
+        <div class="col-md-6 col-lg-4 reveal-up reveal-delay-2">
           <div class="service-card">
             <div class="service-img-wrapper">
               <span class="badge-category">BEDROOM INTERIORS</span>
@@ -152,7 +173,7 @@
         </div>
 
         <!-- Card 3 -->
-        <div class="col-md-6 col-lg-4">
+        <div class="col-md-6 col-lg-4 reveal-up reveal-delay-3">
           <div class="service-card">
             <div class="service-img-wrapper">
               <span class="badge-category">LIVING ROOM</span>
@@ -175,7 +196,7 @@
         </div>
 
         <!-- Card 4 -->
-        <div class="col-md-6 col-lg-4">
+        <div class="col-md-6 col-lg-4 reveal-up reveal-delay-1">
           <div class="service-card">
             <div class="service-img-wrapper">
               <span class="badge-category">DINING & BAR</span>
@@ -198,7 +219,7 @@
         </div>
 
         <!-- Card 5 -->
-        <div class="col-md-6 col-lg-4">
+        <div class="col-md-6 col-lg-4 reveal-up reveal-delay-2">
           <div class="service-card">
             <div class="service-img-wrapper">
               <span class="badge-category">FALSE CEILING</span>
@@ -221,7 +242,7 @@
         </div>
 
         <!-- Card 6 -->
-        <div class="col-md-6 col-lg-4">
+        <div class="col-md-6 col-lg-4 reveal-up reveal-delay-3">
           <div class="service-card">
             <div class="service-img-wrapper">
               <span class="badge-category">COMMERCIAL INTERIORS</span>
@@ -246,34 +267,34 @@
       </div>
 
       <!-- 4-Step Process Execution Timeline -->
-      <div class="p-5 rounded-4 mb-5" style="background: var(--bg-card); border: 1px solid var(--border-gold);">
+      <div class="p-5 rounded-4 mb-5 reveal-zoom reveal-delay-2" style="background: var(--bg-card); border: 1px solid var(--border-gold);">
         <div class="text-center mb-4">
           <div class="badge-pill-gold mb-2"><i class="fas fa-list-ol"></i> OUR WORKFLOW</div>
           <h3 class="text-white" style="font-family: var(--font-heading);">4-Step Design To Execution Process</h3>
         </div>
         <div class="row g-4 text-center">
-          <div class="col-md-3">
+          <div class="col-md-3 reveal-up reveal-delay-1">
             <div class="p-3">
               <div class="stat-number mb-2">01</div>
               <h5 class="text-gold mb-2">3D Concept Layout</h5>
               <p class="text-muted small mb-0">Detailed 3D visual renders & floor plans tailored to your home layout.</p>
             </div>
           </div>
-          <div class="col-md-3">
+          <div class="col-md-3 reveal-up reveal-delay-2">
             <div class="p-3">
               <div class="stat-number mb-2">02</div>
               <h5 class="text-gold mb-2">Material Selection</h5>
               <p class="text-muted small mb-0">Choose from top Italian marbles, quartz, veneer, and hardware samples.</p>
             </div>
           </div>
-          <div class="col-md-3">
+          <div class="col-md-3 reveal-up reveal-delay-3">
             <div class="p-3">
               <div class="stat-number mb-2">03</div>
               <h5 class="text-gold mb-2">Factory Crafting</h5>
               <p class="text-muted small mb-0">Precision modular furniture manufacturing using German CNC machinery.</p>
             </div>
           </div>
-          <div class="col-md-3">
+          <div class="col-md-3 reveal-up reveal-delay-4">
             <div class="p-3">
               <div class="stat-number mb-2">04</div>
               <h5 class="text-gold mb-2">45-Day Handover</h5>
@@ -284,7 +305,7 @@
       </div>
 
       <!-- Mid-Page Callout Banner -->
-      <div class="mid-banner-card d-flex flex-column flex-lg-row align-items-center justify-content-between gap-4">
+      <div class="mid-banner-card d-flex flex-column flex-lg-row align-items-center justify-content-between gap-4 reveal-zoom reveal-delay-1">
         <div>
           <div class="badge-pill-green mb-2">
             <i class="fas fa-star"></i> READY TO START YOUR PROJECT?
@@ -313,7 +334,7 @@
       <div class="row g-4">
         
         <!-- Brand Info -->
-        <div class="col-lg-4 col-md-6">
+        <div class="col-lg-3 col-md-6 reveal-up">
           <a href="index.html">
             <img src="assets/images/logo.png" alt="Dream Imagine Logo" class="footer-logo">
           </a>
@@ -327,7 +348,7 @@
         </div>
 
         <!-- Quick Links -->
-        <div class="col-lg-3 col-md-6">
+        <div class="col-lg-2 col-md-4 col-sm-6 reveal-up reveal-delay-1">
           <h4 class="footer-title">Quick Links</h4>
           <ul class="footer-links">
             <li><a href="index.html"><i class="fas fa-chevron-right text-gold me-2"></i> Home Overview</a></li>
@@ -338,7 +359,7 @@
         </div>
 
         <!-- Services Links -->
-        <div class="col-lg-3 col-md-6">
+        <div class="col-lg-3 col-md-4 col-sm-6 reveal-up reveal-delay-2">
           <h4 class="footer-title">Our Services</h4>
           <ul class="footer-links">
             <li><a href="services.html"><i class="fas fa-chevron-right text-gold me-2"></i> Modular Kitchens</a></li>
@@ -350,13 +371,30 @@
         </div>
 
         <!-- Contact Info -->
-        <div class="col-lg-2 col-md-6">
+        <div class="col-lg-2 col-md-4 col-sm-6 reveal-up reveal-delay-3">
           <h4 class="footer-title">Contact Us</h4>
           <ul class="footer-links">
             <li><span class="text-gold me-2"><i class="fas fa-phone-alt"></i></span> +91 84799 96037</li>
             <li><span class="text-gold me-2"><i class="fas fa-envelope"></i></span> info@dreamimagine.in</li>
             <li><span class="text-gold me-2"><i class="fas fa-map-marker-alt"></i></span> Kolkata, West Bengal</li>
           </ul>
+        </div>
+
+        <!-- QR Code Section -->
+        <div class="col-lg-2 col-md-6 col-sm-6 reveal-up reveal-delay-4">
+          <h4 class="footer-title">Scan Website QR</h4>
+          <div class="footer-qr-card">
+            <div class="footer-qr-wrapper" id="footerQrContainer" role="button" title="Click to enlarge QR code">
+              <img src="assets/images/qr-code.png" alt="Scan QR Code to open Dream Imagine website" class="footer-qr-img">
+              <div class="qr-zoom-hint"><i class="fas fa-search-plus"></i></div>
+            </div>
+            <div class="footer-qr-badge">
+              <i class="fas fa-camera text-gold"></i> Lens / Camera Scannable
+            </div>
+            <a href="https://dreamimagine.in/" target="_blank" class="footer-qr-link" title="Open website link">
+              <i class="fas fa-globe"></i> dreamimagine.in
+            </a>
+          </div>
         </div>
 
       </div>
@@ -380,6 +418,11 @@
   <!-- jQuery & Bootstrap Scripts -->
   <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script src="js/qrcode.min.js"></script>
   <script src="js/main.js"></script>
+  <script>
+    AOS.init({ duration: 750, easing: 'ease-out-quart', once: true, offset: 60 });
+  </script>
 </body>
 </html>
