@@ -397,4 +397,104 @@ $(document).ready(function () {
     }
   });
 
+  /* ──────────────────────────────────────────────────────────────
+     15. Testimonial Carousel
+     ────────────────────────────────────────────────────────────── */
+  (function () {
+    var track    = document.getElementById('testiTrack');
+    var dots     = document.querySelectorAll('.testi-dot');
+    var btnPrev  = document.getElementById('testiBtnPrev');
+    var btnNext  = document.getElementById('testiBtnNext');
+
+    if (!track || !dots.length) return;
+
+    var totalSlides  = track.children.length;
+    var currentIndex = 0;
+    var autoPlayTimer;
+    var touchStartX  = 0;
+    var touchEndX    = 0;
+
+    function goToSlide(index) {
+      // Clamp index
+      if (index < 0) index = totalSlides - 1;
+      if (index >= totalSlides) index = 0;
+      currentIndex = index;
+
+      // Slide track
+      track.style.transform = 'translateX(-' + (currentIndex * 100) + '%)';
+
+      // Update dots
+      dots.forEach(function (dot, i) {
+        dot.classList.toggle('active', i === currentIndex);
+      });
+    }
+
+    function nextSlide() { goToSlide(currentIndex + 1); }
+    function prevSlide() { goToSlide(currentIndex - 1); }
+
+    // Nav buttons
+    if (btnNext) btnNext.addEventListener('click', function () { nextSlide(); resetAutoPlay(); });
+    if (btnPrev) btnPrev.addEventListener('click', function () { prevSlide(); resetAutoPlay(); });
+
+    // Dot clicks
+    dots.forEach(function (dot) {
+      dot.addEventListener('click', function () {
+        var idx = parseInt(this.getAttribute('data-index'), 10);
+        goToSlide(idx);
+        resetAutoPlay();
+      });
+    });
+
+    // Auto-play
+    function startAutoPlay() {
+      autoPlayTimer = setInterval(nextSlide, 5000);
+    }
+    function stopAutoPlay() {
+      clearInterval(autoPlayTimer);
+    }
+    function resetAutoPlay() {
+      stopAutoPlay();
+      startAutoPlay();
+    }
+
+    startAutoPlay();
+
+    // Pause on hover or focus
+    var carousel = document.getElementById('testiCarousel');
+    if (carousel) {
+      carousel.addEventListener('mouseenter', stopAutoPlay);
+      carousel.addEventListener('mouseleave', startAutoPlay);
+      carousel.addEventListener('focusin',    stopAutoPlay);
+      carousel.addEventListener('focusout',   startAutoPlay);
+    }
+
+    // Touch / swipe support
+    if (carousel) {
+      carousel.addEventListener('touchstart', function (e) {
+        touchStartX = e.changedTouches[0].clientX;
+      }, { passive: true });
+
+      carousel.addEventListener('touchend', function (e) {
+        touchEndX = e.changedTouches[0].clientX;
+        var delta = touchStartX - touchEndX;
+        if (Math.abs(delta) > 50) {
+          if (delta > 0) { nextSlide(); } else { prevSlide(); }
+          resetAutoPlay();
+        }
+      }, { passive: true });
+    }
+
+    // Keyboard arrow navigation when section is in view
+    document.addEventListener('keydown', function (e) {
+      var section = document.getElementById('testimonials');
+      if (!section) return;
+      var rect = section.getBoundingClientRect();
+      var inView = rect.top < window.innerHeight && rect.bottom > 0;
+      if (!inView) return;
+
+      if (e.key === 'ArrowRight') { nextSlide(); resetAutoPlay(); }
+      if (e.key === 'ArrowLeft')  { prevSlide(); resetAutoPlay(); }
+    });
+  }());
+
 }); // end document.ready
