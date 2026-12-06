@@ -22,8 +22,8 @@
   --adm-shadow-lg: 0 18px 46px rgba(28, 34, 41, 0.12);
   --adm-radius: 16px;
   --adm-sidebar-w: 272px;
-  --font-display: 'Cormorant Garamond', Georgia, serif;
-  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: 'Poppins', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
 *, *::before, *::after { box-sizing: border-box; }

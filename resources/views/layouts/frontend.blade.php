@@ -27,9 +27,9 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-  <link rel="stylesheet" href="{{ asset('css/frontend.css') }}">
+  <link rel="stylesheet" href="{{ asset('css/frontend.css') }}?v={{ filemtime(public_path('css/frontend.css')) }}">
 
   <style>
     :root {
@@ -50,8 +50,8 @@
       </div>
       <div style="display:flex;align-items:center;gap:16px;">
         <a href="{{ $phoneHref }}"><i class="fas fa-phone" style="margin-right:6px;"></i>{{ $phone }}</a>
-        <a href="{{ $waLink }}" target="_blank" rel="noopener" style="color:var(--whatsapp);font-weight:600;">
-          <i class="fab fa-whatsapp" style="color:var(--whatsapp);margin-right:5px;"></i>WhatsApp Chat
+        <a href="{{ $waLink }}" target="_blank" rel="noopener" class="top-strip-wa">
+          <i class="fab fa-whatsapp" style="margin-right:5px;"></i>WhatsApp Chat
         </a>
       </div>
     </div>
