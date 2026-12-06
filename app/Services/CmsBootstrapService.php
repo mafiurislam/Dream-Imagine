@@ -10,7 +10,9 @@ use App\Models\Service;
 use App\Models\SiteSetting;
 use App\Models\Testimonial;
 use App\Models\WorkflowStep;
+use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Schema;
 
 class CmsBootstrapService
@@ -18,7 +20,17 @@ class CmsBootstrapService
     public static function seedIfEmpty(): void
     {
         if (! Schema::hasTable('admins') || ! Schema::hasTable('site_settings')) {
-            return;
+            try {
+                Artisan::call('migrate', ['--force' => true]);
+            } catch (\Throwable $e) {
+                Log::error('CMS auto-migration failed: ' . $e->getMessage());
+
+                return;
+            }
+
+            if (! Schema::hasTable('admins') || ! Schema::hasTable('site_settings')) {
+                return;
+            }
         }
 
         if (SiteSetting::count() === 0) {
@@ -27,21 +39,33 @@ class CmsBootstrapService
 
         $resetMarkerKey = 'admin_reset_2026_12_06_done';
 
-        if (Admin::count() === 0) {
-            Admin::create([
-                'username' => 'admin12345',
-                'name' => 'Dream Imagine Admin',
-                'password' => Hash::make('admin123'),
-            ]);
-            SiteSetting::setMany('system', [$resetMarkerKey => '1']);
-        } elseif (! SiteSetting::where('key', $resetMarkerKey)->exists()) {
-            $admin = Admin::orderBy('id')->first();
-            $admin->update([
-                'username' => 'admin12345',
-                'password' => Hash::make('admin123'),
-            ]);
-            Admin::where('id', '!=', $admin->id)->delete();
-            SiteSetting::setMany('system', [$resetMarkerKey => '1']);
+        try {
+            if (Admin::count() === 0) {
+                Admin::create([
+                    'username' => 'admin12345',
+                    'name' => 'Dream Imagine Admin',
+                    'password' => Hash::make('admin123'),
+                ]);
+                SiteSetting::setMany('system', [$resetMarkerKey => '1']);
+            } elseif (! SiteSetting::where('key', $resetMarkerKey)->exists()) {
+                $admin = Admin::where('username', 'admin12345')->first() ?? Admin::orderBy('id')->first();
+                if ($admin) {
+                    Admin::where('id', '!=', $admin->id)->delete();
+                    $admin->update([
+                        'username' => 'admin12345',
+                        'password' => Hash::make('admin123'),
+                    ]);
+                } else {
+                    Admin::create([
+                        'username' => 'admin12345',
+                        'name' => 'Dream Imagine Admin',
+                        'password' => Hash::make('admin123'),
+                    ]);
+                }
+                SiteSetting::setMany('system', [$resetMarkerKey => '1']);
+            }
+        } catch (\Throwable $e) {
+            Log::error('CMS admin bootstrap failed: ' . $e->getMessage());
         }
 
         if (HeroSlide::count() === 0) {

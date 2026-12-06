@@ -11,7 +11,20 @@ class AppServiceProvider extends ServiceProvider
 {
     public function register(): void
     {
-        // Guarantee SQLite database file exists before migrations or queries run (prevents Hostinger Step 6 errors)
+        // Guarantee required writable storage directories and SQLite database file exist (prevents Hostinger 500 errors)
+        $dirs = [
+            storage_path('framework/cache/data'),
+            storage_path('framework/sessions'),
+            storage_path('framework/views'),
+            storage_path('logs'),
+        ];
+
+        foreach ($dirs as $dir) {
+            if (! is_dir($dir)) {
+                @mkdir($dir, 0775, true);
+            }
+        }
+
         $sqlitePath = database_path('database.sqlite');
         if (! is_file($sqlitePath) && is_dir(dirname($sqlitePath)) && is_writable(dirname($sqlitePath))) {
             @touch($sqlitePath);
