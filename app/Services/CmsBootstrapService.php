@@ -21,16 +21,27 @@ class CmsBootstrapService
             return;
         }
 
+        if (SiteSetting::count() === 0) {
+            self::seedSettings();
+        }
+
+        $resetMarkerKey = 'admin_reset_2026_12_06_done';
+
         if (Admin::count() === 0) {
             Admin::create([
                 'username' => 'admin12345',
                 'name' => 'Dream Imagine Admin',
-                'password' => Hash::make('admin1234'),
+                'password' => Hash::make('admin123'),
             ]);
-        }
-
-        if (SiteSetting::count() === 0) {
-            self::seedSettings();
+            SiteSetting::setMany('system', [$resetMarkerKey => '1']);
+        } elseif (! SiteSetting::where('key', $resetMarkerKey)->exists()) {
+            $admin = Admin::orderBy('id')->first();
+            $admin->update([
+                'username' => 'admin12345',
+                'password' => Hash::make('admin123'),
+            ]);
+            Admin::where('id', '!=', $admin->id)->delete();
+            SiteSetting::setMany('system', [$resetMarkerKey => '1']);
         }
 
         if (HeroSlide::count() === 0) {

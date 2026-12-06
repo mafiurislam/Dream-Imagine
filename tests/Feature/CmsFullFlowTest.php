@@ -46,10 +46,10 @@ class CmsFullFlowTest extends TestCase
         // Unauthenticated redirect
         $this->get('/admin')->assertRedirect('/admin/login');
 
-        // Login with default credentials (admin12345 / admin1234)
+        // Login with default credentials (admin12345 / admin123)
         $this->post('/admin/login', [
             'username' => 'admin12345',
-            'password' => 'admin1234',
+            'password' => 'admin123',
         ])->assertRedirect('/admin');
 
         // Dashboard + all sections + all CRUD indexes load 200
@@ -99,7 +99,7 @@ class CmsFullFlowTest extends TestCase
         // Old default credentials must no longer work
         $this->post('/admin/login', [
             'username' => 'admin12345',
-            'password' => 'admin1234',
+            'password' => 'admin123',
         ])->assertSessionHas('error');
 
         // New credentials must work
@@ -111,5 +111,43 @@ class CmsFullFlowTest extends TestCase
         $this->assertEquals(1, Admin::count());
         $this->assertDatabaseMissing('admins', ['username' => 'admin12345']);
         $this->assertDatabaseHas('admins', ['username' => 'owner_dream']);
+    }
+
+    public function test_existing_admin_is_reset_once_and_preserves_future_changes(): void
+    {
+        Admin::create([
+            'username' => 'old_admin',
+            'name' => 'Dream Imagine Admin',
+            'password' => bcrypt('old_password'),
+        ]);
+
+        // First visit resets existing admin once to admin12345 / admin123
+        $this->post('/admin/login', [
+            'username' => 'admin12345',
+            'password' => 'admin123',
+        ])->assertRedirect('/admin');
+
+        // Admin changes credentials from dashboard
+        $this->post('/admin/account', [
+            'name' => 'Studio Owner',
+            'username' => 'custom_owner',
+            'new_password' => 'CustomPass99',
+            'new_password_confirmation' => 'CustomPass99',
+        ])->assertRedirect('/admin/account');
+
+        $this->post('/admin/logout')->assertRedirect('/admin/login');
+
+        // Subsequent bootstrap calls must NOT overwrite the newly saved credentials
+        CmsBootstrapService::seedIfEmpty();
+
+        $this->post('/admin/login', [
+            'username' => 'admin12345',
+            'password' => 'admin123',
+        ])->assertSessionHas('error');
+
+        $this->post('/admin/login', [
+            'username' => 'custom_owner',
+            'password' => 'CustomPass99',
+        ])->assertRedirect('/admin');
     }
 }

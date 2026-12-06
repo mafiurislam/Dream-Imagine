@@ -5,7 +5,7 @@ This project is built with **PHP 8.3+**, **Laravel 13**, and **SQLite** with zer
 ## Default Admin Dashboard Login
 - **Dashboard URL:** `/admin` (or `/admin/login`)
 - **Username:** `admin12345`
-- **Password:** `admin1234`
+- **Password:** `admin123`
 - After logging in, open **Admin Security → Username & Password** from the left slide menu to replace the username and password permanently.
 
 ## Push to GitHub
@@ -26,6 +26,6 @@ git push -u origin main
    - `package.json` uses a lightweight zero-native-binary build script (`scripts/build.mjs`) that succeeds on any Node version without memory or platform errors.
    - `routes/web.php` contains **zero closure routes**, so `php artisan route:cache` and `php artisan optimize` always pass.
    - `SESSION_DRIVER=file` and `CACHE_STORE=file` prevent SQLite lock or missing-table issues during deployment.
-   - On first visit after `php artisan migrate --force`, the app automatically seeds the default admin account (`admin12345` / `admin1234`) and all initial website sections, services, projects, and testimonials — even if `db:seed` is not executed separately.
+   - On first visit after `php artisan migrate --force`, the app automatically seeds the default admin account (`admin12345` / `admin123`) and all initial website sections, services, projects, and testimonials — even if `db:seed` is not executed separately.
    - Uploaded images are stored in `public/uploads/` so they work reliably even if shared hosting restricts symlinks.
    - `database/database.sqlite` and `public/uploads/*` are excluded from Git so future `git push` updates never overwrite your live dashboard edits or uploaded photos.
